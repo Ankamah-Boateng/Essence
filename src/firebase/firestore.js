@@ -5,6 +5,7 @@ import {
   getDocs,
   getDoc,
   addDoc,
+  setDoc,
   updateDoc,
   deleteDoc,
   query,
@@ -121,4 +122,52 @@ export async function updateAnnouncement(id, data) {
 export async function deleteAnnouncement(id) {
   const docRef = doc(db, 'announcements', id)
   await deleteDoc(docRef)
+}
+
+// ==================== ORDERS ====================
+// Orders are created by customers at checkout (status "new") and managed by
+// the admin. The document id is the human-readable order ref (e.g. EBA-261219-AB12).
+
+export const ORDER_STATUSES = ['new', 'confirmed', 'paid', 'dispatched', 'delivered', 'cancelled']
+
+export async function createOrder(order) {
+  await setDoc(doc(db, 'orders', order.ref), {
+    ...order,
+    status: 'new',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  })
+  return order.ref
+}
+
+export async function getAllOrders() {
+  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'))
+  const snapshot = await getDocs(q)
+  return snapshot.docs.map(d => {
+    const data = d.data()
+    return {
+      id: d.id,
+      ...data,
+      createdAt: data.createdAt?.toMillis ? data.createdAt.toMillis() : null,
+      updatedAt: data.updatedAt?.toMillis ? data.updatedAt.toMillis() : null,
+    }
+  })
+}
+
+export async function updateOrder(id, data) {
+  await updateDoc(doc(db, 'orders', id), { ...data, updatedAt: serverTimestamp() })
+}
+
+export async function deleteOrder(id) {
+  await deleteDoc(doc(db, 'orders', id))
+}
+
+// ==================== ADMINS ====================
+// A user is an admin when a document exists at admins/{uid}.
+// Create it in the Firebase console (see ADMIN_SETUP.md).
+
+export async function isAdmin(uid) {
+  if (!uid) return false
+  const snap = await getDoc(doc(db, 'admins', uid))
+  return snap.exists()
 }

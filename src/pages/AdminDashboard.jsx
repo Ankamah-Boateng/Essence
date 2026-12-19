@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { signOut } from 'firebase/auth'
 import { auth } from '../firebase/config'
 import {
@@ -14,7 +14,9 @@ import {
   deleteAnnouncement,
 } from '../firebase/firestore'
 import { uploadProductImage } from '../firebase/storage'
-import toast, { Toaster } from 'react-hot-toast'
+import OrdersTab from './admin/OrdersTab'
+import { usePageTitle } from '../hooks/usePageTitle'
+import toast from 'react-hot-toast'
 import {
   ShoppingBag,
   LogOut,
@@ -32,14 +34,15 @@ import {
 
 const CATEGORIES = ['Jewelleries', 'Hair Accessories', 'Gift Packages', 'Customised Items']
 const TABS = [
-  { id: 'products', label: 'Products', icon: Package },
-  { id: 'announcements', label: 'Announcements', icon: Megaphone },
-  { id: 'new-arrivals', label: 'New Arrivals', icon: Sparkles },
   { id: 'orders', label: 'Orders', icon: ClipboardList },
+  { id: 'products', label: 'Products', icon: Package },
+  { id: 'new-arrivals', label: 'New Arrivals', icon: Sparkles },
+  { id: 'announcements', label: 'Announcements', icon: Megaphone },
 ]
 
 export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState('products')
+  const [activeTab, setActiveTab] = useState('orders')
+  usePageTitle('Admin')
   const navigate = useNavigate()
 
   async function handleSignOut() {
@@ -54,8 +57,6 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--color-white)' }}>
-      <Toaster position="top-right" />
-
       {/* Admin Header */}
       <header
         className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8"
@@ -75,6 +76,10 @@ export default function AdminDashboard() {
               Admin Dashboard
             </span>
           </div>
+          <div className="flex items-center gap-4">
+          <Link to="/" target="_blank" className="hidden sm:inline text-sm underline-offset-4 hover:underline" style={{ color: 'var(--color-gray)' }}>
+            View store ↗
+          </Link>
           <button
             onClick={handleSignOut}
             className="flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-xl transition-colors"
@@ -88,6 +93,7 @@ export default function AdminDashboard() {
             <LogOut size={16} />
             Sign Out
           </button>
+          </div>
         </div>
       </header>
 
@@ -788,35 +794,6 @@ function NewArrivalsTab() {
           ))}
         </div>
       )}
-    </div>
-  )
-}
-
-// =============== ORDERS TAB (Placeholder) ===============
-function OrdersTab() {
-  return (
-    <div>
-      <h2
-        className="text-xl font-semibold mb-6"
-        style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-dark)' }}
-      >
-        Orders & Inquiries
-      </h2>
-      <div
-        className="text-center py-20 rounded-2xl"
-        style={{ backgroundColor: 'var(--color-white)', boxShadow: 'var(--shadow-soft)' }}
-      >
-        <ClipboardList size={56} style={{ color: 'var(--color-rose-light)', margin: '0 auto 16px' }} />
-        <h3
-          className="text-lg font-semibold mb-2"
-          style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-dark)' }}
-        >
-          Coming Soon ✨
-        </h3>
-        <p className="text-sm max-w-sm mx-auto" style={{ color: 'var(--color-gray)' }}>
-          Order tracking and inquiry management will be available in the next update. For now, all orders are handled via WhatsApp.
-        </p>
-      </div>
     </div>
   )
 }
