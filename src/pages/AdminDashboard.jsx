@@ -53,16 +53,16 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--color-cream)' }}>
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--color-white)' }}>
       <Toaster position="top-right" />
 
       {/* Admin Header */}
       <header
         className="sticky top-0 z-50 px-4 sm:px-6 lg:px-8"
         style={{
-          backgroundColor: 'rgba(255,255,255,0.95)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid var(--color-cream-dark)',
+          backgroundColor: 'rgba(255,255,255,0.9)',
+          backdropFilter: 'blur(20px)',
+          borderBottom: '1px solid #F3F4F6',
         }}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between h-16">
@@ -305,6 +305,8 @@ function ProductForm({ product, onClose }) {
   const [price, setPrice] = useState(product?.price || '')
   const [description, setDescription] = useState(product?.description || '')
   const [isNewArrival, setIsNewArrival] = useState(product?.isNewArrival || false)
+  const [isBestSeller, setIsBestSeller] = useState(product?.isBestSeller || false)
+  const [inStock, setInStock] = useState(product?.inStock !== false)
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(product?.imageUrl || '')
   const [saving, setSaving] = useState(false)
@@ -334,6 +336,8 @@ function ProductForm({ product, onClose }) {
         price: parseFloat(price),
         description,
         isNewArrival,
+        isBestSeller,
+        inStock,
         imageUrl,
       }
 
@@ -485,6 +489,32 @@ function ProductForm({ product, onClose }) {
               type="checkbox"
               checked={isNewArrival}
               onChange={(e) => setIsNewArrival(e.target.checked)}
+              className="toggle-switch"
+            />
+          </div>
+
+          {/* Best seller toggle */}
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium" style={{ color: 'var(--color-dark-light)' }}>
+              Show in Best Sellers
+            </label>
+            <input
+              type="checkbox"
+              checked={isBestSeller}
+              onChange={(e) => setIsBestSeller(e.target.checked)}
+              className="toggle-switch"
+            />
+          </div>
+
+          {/* Availability toggle */}
+          <div className="flex items-center justify-between">
+            <label className="text-sm font-medium" style={{ color: 'var(--color-dark-light)' }}>
+              In stock
+            </label>
+            <input
+              type="checkbox"
+              checked={inStock}
+              onChange={(e) => setInStock(e.target.checked)}
               className="toggle-switch"
             />
           </div>

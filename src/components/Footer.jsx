@@ -1,142 +1,90 @@
 import { Link } from 'react-router-dom'
-import { Phone, ShoppingBag, Heart, MessageCircle } from 'lucide-react'
+import { Phone } from 'lucide-react'
+import { Wordmark } from './Navbar'
+import { CATEGORIES, SITE } from '../data/site'
+import { whatsappLink } from '../lib/format'
+import { WhatsAppIcon, TikTokIcon, SnapchatIcon, InstagramIcon } from './SocialIcons'
+
+function Col({ title, children }) {
+  return (
+    <div>
+      <h3 className="eyebrow !text-[var(--color-blush-deep)] mb-5">{title}</h3>
+      <ul className="flex flex-col gap-3 list-none p-0 m-0 text-sm text-white/65">{children}</ul>
+    </div>
+  )
+}
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const year = new Date().getFullYear()
+  const { socials } = SITE
 
   return (
-    <footer
-      id="contact"
-      className="relative overflow-hidden pt-16 pb-8 px-4 sm:px-6 lg:px-8"
-      style={{ backgroundColor: 'var(--color-dark)' }}
-    >
-      {/* Decorative top border */}
-      <div
-        className="absolute top-0 left-0 right-0 h-1"
-        style={{
-          background: 'linear-gradient(90deg, var(--color-rose-light), var(--color-rose), var(--color-rose-light))',
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          {/* Brand */}
-          <div>
-            <Link to="/" className="flex items-center gap-2 mb-4" style={{ textDecoration: 'none' }}>
-              <ShoppingBag size={22} style={{ color: 'var(--color-rose)' }} />
-              <span
-                className="text-xl font-semibold"
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  color: 'var(--color-white)',
-                }}
-              >
-                Essence <span style={{ color: 'var(--color-rose)', fontStyle: 'italic' }}>by Achiaa</span>
-              </span>
-            </Link>
-            <p className="text-sm leading-relaxed mb-4" style={{ color: 'rgba(255,255,255,0.5)' }}>
-              Bringing out the wonderful and beautiful you. Premium jewelleries, hair accessories, gift packages & customised items.
+    <footer className="bg-[var(--color-charcoal)] text-[var(--color-ivory)] pt-20 pb-10">
+      <div className="container-x">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+          <div className="md:col-span-5">
+            <Link to="/" aria-label="Home"><Wordmark light /></Link>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
+              Jewelleries, hair accessories, gift packages and customised pieces — chosen with care to bring out the wonderful and beautiful you.
             </p>
-            {/* Direct message CTA */}
-            <a
-              href="https://wa.me/233542450880?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20products."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp text-sm py-2.5 px-5"
-              style={{ textDecoration: 'none' }}
-            >
-              <MessageCircle size={16} />
-              Chat with us
-            </a>
+            <div className="mt-7 flex items-center gap-3">
+              <a href={whatsappLink("Hi! I'd like to know more about your products.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 grid place-items-center border border-white/20 hover:border-white/60 transition-colors"><WhatsAppIcon /></a>
+              {socials.instagram && (
+                <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 grid place-items-center border border-white/20 hover:border-white/60 transition-colors"><InstagramIcon /></a>
+              )}
+              <a href={socials.tiktok.url} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="w-10 h-10 grid place-items-center border border-white/20 hover:border-white/60 transition-colors"><TikTokIcon /></a>
+              <a href={socials.snapchat.url} target="_blank" rel="noopener noreferrer" aria-label="Snapchat" className="w-10 h-10 grid place-items-center border border-white/20 hover:border-white/60 transition-colors"><SnapchatIcon /></a>
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-4"
-              style={{ color: 'var(--color-rose)' }}
-            >
-              Quick Links
-            </h3>
-            <div className="flex flex-col gap-3">
-              {[
-                { label: 'Home', to: '/' },
-                { label: 'Shop All', to: '/shop' },
-                { label: 'New Arrivals', to: '/#new-arrivals' },
-              ].map(link => (
-                <Link
-                  key={link.label}
-                  to={link.to}
-                  className="text-sm transition-colors duration-200"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'rgba(255,255,255,0.5)',
-                  }}
-                  onMouseEnter={(e) => e.target.style.color = 'var(--color-rose-light)'}
-                  onMouseLeave={(e) => e.target.style.color = 'rgba(255,255,255,0.5)'}
-                >
-                  {link.label}
-                </Link>
+          <div className="md:col-span-2">
+            <Col title="Shop">
+              <li><Link to="/shop" className="hover:text-white transition-colors">Shop all</Link></li>
+              {CATEGORIES.map((c) => (
+                <li key={c.slug}><Link to={`/shop?category=${c.slug}`} className="hover:text-white transition-colors">{c.name}</Link></li>
               ))}
-            </div>
+            </Col>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h3
-              className="text-sm font-semibold uppercase tracking-wider mb-4"
-              style={{ color: 'var(--color-rose)' }}
-            >
-              Get in Touch
-            </h3>
-            <div className="flex flex-col gap-3">
-              <a
-                href="tel:+233542450880"
-                className="flex items-center gap-2 text-sm transition-colors"
-                style={{ textDecoration: 'none', color: 'rgba(255,255,255,0.5)' }}
-                onMouseEnter={(e) => e.target.style.color = 'var(--color-rose-light)'}
-                onMouseLeave={(e) => e.target.style.color = 'rgba(255,255,255,0.5)'}
-              >
-                <Phone size={14} />
-                0542 450 880
-              </a>
-              <a
-                href="https://www.snapchat.com/add/essenc_byAchiaa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm transition-colors"
-                style={{ textDecoration: 'none', color: 'rgba(255,255,255,0.5)' }}
-                onMouseEnter={(e) => e.target.style.color = 'var(--color-rose-light)'}
-                onMouseLeave={(e) => e.target.style.color = 'rgba(255,255,255,0.5)'}
-              >
-                👻 Snapchat: essenc_byAchiaa
-              </a>
-              <a
-                href="https://www.tiktok.com/@essenc_byachiaa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm transition-colors"
-                style={{ textDecoration: 'none', color: 'rgba(255,255,255,0.5)' }}
-                onMouseEnter={(e) => e.target.style.color = 'var(--color-rose-light)'}
-                onMouseLeave={(e) => e.target.style.color = 'rgba(255,255,255,0.5)'}
-              >
-                🎵 TikTok: @essenc_byachiaa
-              </a>
-            </div>
+          <div className="md:col-span-2">
+            <Col title="Explore">
+              <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link to="/collections" className="hover:text-white transition-colors">Collections</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About us</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link to="/cart" className="hover:text-white transition-colors">Shopping bag</Link></li>
+            </Col>
+          </div>
+
+          <div className="md:col-span-3">
+            <Col title="Get in touch">
+              <li>
+                <a href={SITE.phoneHref} className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                  <Phone size={15} strokeWidth={1.5} /> {SITE.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                  <WhatsAppIcon width={15} height={15} /> WhatsApp orders
+                </a>
+              </li>
+              <li>
+                <a href={socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                  <TikTokIcon width={15} height={15} /> {socials.tiktok.handle}
+                </a>
+              </li>
+              <li>
+                <a href={socials.snapchat.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
+                  <SnapchatIcon width={15} height={15} /> {socials.snapchat.handle}
+                </a>
+              </li>
+            </Col>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="h-px mb-6" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />
-
-        {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>
-            © {currentYear} Essence by Achiaa. All rights reserved.
-          </p>
-          <p className="text-xs flex items-center gap-1" style={{ color: 'rgba(255,255,255,0.3)' }}>
-            Made with <Heart size={12} style={{ color: 'var(--color-rose)' }} /> in Ghana
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[0.7rem] tracking-wide text-white/45">
+          <p>© {year} {SITE.name}. All rights reserved.</p>
+          <p>Prices in Ghana cedis (GH₵) · Made in Ghana</p>
         </div>
       </div>
     </footer>

@@ -1,31 +1,54 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { CartProvider } from './context/CartContext.jsx'
+import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
 import Shop from './pages/Shop.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
-import AdminLogin from './pages/AdminLogin.jsx'
-import AdminDashboard from './pages/AdminDashboard.jsx'
+import Cart from './pages/Cart.jsx'
+import Checkout from './pages/Checkout.jsx'
+import { About, Contact, Collections, NotFound } from './pages/InfoPages.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+
+// Admin & account pages load on demand so shoppers don't download them.
+const AdminLogin = lazy(() => import('./pages/AdminLogin.jsx'))
+const UserLogin = lazy(() => import('./pages/UserLogin.jsx'))
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard.jsx'))
 
 export default function App() {
   return (
-    <>
+    <CartProvider>
       <Toaster
-        position="top-right"
+        position="bottom-center"
         toastOptions={{
           duration: 3000,
           style: {
             fontFamily: 'Inter, sans-serif',
-            fontSize: '0.875rem',
-            borderRadius: '12px',
+            fontSize: '0.85rem',
+            borderRadius: '2px',
             padding: '12px 16px',
+            color: '#242020',
           },
         }}
       />
+      <Suspense fallback={null}>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/product/:id" element={<ProductDetail />} />
+        {/* Storefront */}
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/collections" element={<Collections />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+
+        {/* Accounts & admin */}
+        <Route path="/login" element={<UserLogin />} />
         <Route path="/admin" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
@@ -36,6 +59,7 @@ export default function App() {
           }
         />
       </Routes>
-    </>
+      </Suspense>
+    </CartProvider>
   )
 }

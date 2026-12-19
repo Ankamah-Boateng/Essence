@@ -1,55 +1,36 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { X } from 'lucide-react'
 import { getActiveAnnouncement } from '../firebase/firestore'
-import { Sparkles, X } from 'lucide-react'
+import { SITE } from '../data/site'
 
+// Slim announcement bar. Shows the active announcement from the admin
+// dashboard, or SITE.defaultAnnouncement when none is available.
 export default function AnnouncementBanner() {
-  const [announcement, setAnnouncement] = useState(null)
-  const [dismissed, setDismissed] = useState(false)
-  const location = useLocation()
+  const [message, setMessage] = useState(SITE.defaultAnnouncement)
+  const [dismissed, setDismissed] = useState(() => sessionStorage.getItem('essence-banner-dismissed') === '1')
 
   useEffect(() => {
-    async function fetchAnnouncement() {
-      try {
-        const active = await getActiveAnnouncement()
-        setAnnouncement(active)
-      } catch (err) {
-        // Silently fail — banner is non-critical
-        console.warn('Could not fetch announcement:', err)
-      }
-    }
-    fetchAnnouncement()
+    getActiveAnnouncement()
+      .then((active) => { if (active?.message) setMessage(active.message) })
+      .catch(() => { /* non-critical: keep default message */ })
   }, [])
 
-  if (!announcement || dismissed) return null
-
-  const isHome = location.pathname === '/'
-  const linkTarget = isHome ? '#new-arrivals' : '/#new-arrivals'
+  if (dismissed || !message) return null
 
   return (
-    <div
-      className="relative flex items-center justify-center px-4 py-2.5"
-      style={{
-        background: 'linear-gradient(135deg, var(--color-rose) 0%, var(--color-rose-dark) 100%)',
-        animation: 'slide-down 0.4s ease-out both'
-      }}
-    >
-      <Link
-        to={linkTarget}
-        className="flex items-center gap-2 text-white text-sm font-medium tracking-wide hover:opacity-90 transition-opacity"
-        style={{ textDecoration: 'none' }}
-      >
-        <Sparkles size={14} />
-        <span>{announcement.message}</span>
-        <span className="hidden sm:inline">→</span>
-      </Link>
+    <div className="relative bg-[var(--color-charcoal)] text-[var(--color-ivory)]">
+      <div className="container-x flex items-center justify-center h-9">
+        <Link to="/shop" className="text-[0.68rem] tracking-[0.2em] uppercase hover:text-[var(--color-blush-deep)] transition-colors truncate px-8">
+          {message}
+        </Link>
+      </div>
       <button
-        onClick={(e) => { e.stopPropagation(); setDismissed(true) }}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors"
+        onClick={() => { setDismissed(true); sessionStorage.setItem('essence-banner-dismissed', '1') }}
+        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-white/60 hover:text-white bg-transparent border-0 cursor-pointer"
         aria-label="Dismiss announcement"
-        style={{ background: 'none', border: 'none', cursor: 'pointer' }}
       >
-        <X size={16} />
+        <X size={14} />
       </button>
     </div>
   )

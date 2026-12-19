@@ -40,38 +40,44 @@ export default function AdminLogin() {
     <div
       className="min-h-screen flex items-center justify-center px-4"
       style={{
-        background: 'linear-gradient(135deg, var(--color-cream) 0%, var(--color-rose-lighter) 100%)',
+        backgroundColor: 'var(--color-white)',
       }}
     >
+      {/* Decorative background elements */}
+      <div className="fixed top-0 right-0 w-1/3 h-1/3 bg-[#FDF6F6] rounded-full blur-[120px] -z-10" />
+      <div className="fixed bottom-0 left-0 w-1/4 h-1/4 bg-[#FDF6F6] rounded-full blur-[100px] -z-10" />
+
       <div
-        className="w-full max-w-md p-8 sm:p-10"
+        className="w-full max-w-md p-10 sm:p-12"
         style={{
           backgroundColor: 'var(--color-white)',
-          borderRadius: '24px',
-          boxShadow: 'var(--shadow-elevated)',
-          animation: 'slide-up 0.5s ease-out both',
+          borderRadius: '32px',
+          border: '1px solid #F3F4F6',
+          boxShadow: '0 20px 50px rgba(0,0,0,0.04)',
+          animation: 'slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
         }}
       >
         {/* Logo */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-10">
           <div
-            className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
+            className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6 transition-transform hover:scale-105 duration-500"
             style={{
-              background: 'linear-gradient(135deg, var(--color-rose) 0%, var(--color-rose-dark) 100%)',
+              background: 'linear-gradient(135deg, #E58E8E 0%, #D47B7B 100%)',
+              boxShadow: '0 10px 20px rgba(229, 142, 142, 0.2)',
             }}
           >
-            <ShoppingBag size={24} color="white" />
+            <ShoppingBag size={28} color="white" />
           </div>
           <h1
-            className="text-2xl font-semibold mb-1"
+            className="text-3xl font-semibold mb-2 tracking-tight"
             style={{
               fontFamily: 'var(--font-heading)',
               color: 'var(--color-dark)',
             }}
           >
-            Admin Login
+            Admin <span className="text-[#E58E8E] italic">Access</span>
           </h1>
-          <p className="text-sm" style={{ color: 'var(--color-gray)' }}>
+          <p className="text-sm font-medium tracking-wide uppercase" style={{ color: 'var(--color-gray-light)', fontSize: '0.7rem' }}>
             Essence by Achiaa Dashboard
           </p>
         </div>
