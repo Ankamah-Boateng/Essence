@@ -23,6 +23,13 @@ export const SITE = {
   // Shown when no announcement is active in the admin dashboard.
   defaultAnnouncement: 'Shop online and confirm your order on WhatsApp',
 
+  // Product photo uploads (Cloudinary, free plan). Fill in after creating the
+  // account — see ADMIN_SETUP.md. Both values are safe to keep in the code.
+  cloudinary: {
+    cloudName: '',     // e.g. 'essence-by-achiaa'
+    uploadPreset: '',  // an UNSIGNED upload preset, e.g. 'essence_products'
+  },
+
   // Optional editorial images. Put files in /public/images and set the paths,
   // e.g. heroImage: '/images/hero.jpg'. Empty values show a styled placeholder.
   heroImage: '',

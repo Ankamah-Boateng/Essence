@@ -1,36 +1,11 @@
-import { storage } from './config'
-import {
-  ref,
-  uploadBytesResumable,
-  getDownloadURL,
-  deleteObject
-} from 'firebase/storage'
+// Product photos are hosted on Cloudinary (free plan) instead of Firebase
+// Storage, which needs the paid Blaze plan. See src/lib/cloudinary.js.
+import { uploadToCloudinary } from '../lib/cloudinary'
 
 export async function uploadProductImage(file) {
-  const timestamp = Date.now()
-  const safeName = file.name.replace(/[^a-zA-Z0-9.]/g, '_')
-  const storageRef = ref(storage, `products/${timestamp}_${safeName}`)
-  
-  const uploadTask = uploadBytesResumable(storageRef, file)
-  
-  return new Promise((resolve, reject) => {
-    uploadTask.on(
-      'state_changed',
-      null,
-      (error) => reject(error),
-      async () => {
-        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref)
-        resolve(downloadURL)
-      }
-    )
-  })
+  return uploadToCloudinary(file)
 }
 
-export async function deleteProductImage(imageUrl) {
-  try {
-    const storageRef = ref(storage, imageUrl)
-    await deleteObject(storageRef)
-  } catch (error) {
-    console.warn('Failed to delete image:', error)
-  }
-}
+// Deleting requires a signed (server-side) request on Cloudinary, so removed
+// photos are simply left in the Cloudinary media library.
+export async function deleteProductImage() {}

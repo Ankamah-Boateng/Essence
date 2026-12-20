@@ -14,6 +14,7 @@ import {
   deleteAnnouncement,
 } from '../firebase/firestore'
 import { uploadProductImage } from '../firebase/storage'
+import { cloudinaryReady } from '../lib/cloudinary'
 import OrdersTab from './admin/OrdersTab'
 import { usePageTitle } from '../hooks/usePageTitle'
 import toast from 'react-hot-toast'
@@ -357,7 +358,7 @@ function ProductForm({ product, onClose }) {
 
       onClose()
     } catch (err) {
-      toast.error('Failed to save product')
+      toast.error(err?.message?.startsWith('Photo') ? err.message : 'Failed to save product')
       console.error(err)
     } finally {
       setSaving(false)
@@ -424,6 +425,11 @@ function ProductForm({ product, onClose }) {
               onChange={handleImageChange}
               className="hidden"
             />
+            {!cloudinaryReady() && (
+              <p className="text-xs mt-2" style={{ color: 'var(--color-warning)' }}>
+                Photo uploads aren't connected yet (Cloudinary details missing). You can still save the product without a photo.
+              </p>
+            )}
           </div>
 
           {/* Name */}

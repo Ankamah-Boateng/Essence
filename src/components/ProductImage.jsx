@@ -1,3 +1,5 @@
+import { optimisedImage } from '../lib/cloudinary'
+
 // Product photo, or a refined placeholder (line icon per category) when no
 // image has been uploaded yet.
 
@@ -60,11 +62,11 @@ export function Placeholder({ category, label, className = '' }) {
   )
 }
 
-export default function ProductImage({ src, alt, category, className = '', imgClassName = '' }) {
+export default function ProductImage({ src, alt, category, className = '', imgClassName = '', width = 900 }) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {src ? (
-        <img src={src} alt={alt} loading="lazy" className={`w-full h-full object-cover ${imgClassName}`} />
+        <img src={optimisedImage(src, width)} alt={alt} loading="lazy" className={`w-full h-full object-cover ${imgClassName}`} />
       ) : (
         <Placeholder category={category} label={alt} />
       )}
