@@ -6,7 +6,7 @@ import { optimisedImage } from '../lib/cloudinary'
 export default function HeroSection() {
   return (
     <section className="relative bg-[var(--color-blush)] overflow-hidden">
-      <div className="container-x grid lg:grid-cols-12 gap-10 lg:gap-0 items-center min-h-[calc(100svh-7.25rem)] py-14 lg:py-0">
+      <div className="container-x grid lg:grid-cols-12 gap-10 lg:gap-0 items-center lg:min-h-[calc(100svh-7.25rem)] py-12 lg:py-10">
         {/* Copy */}
         <div className="lg:col-span-6 xl:col-span-5 relative z-10 reveal order-2 lg:order-1">
           <p className="eyebrow mb-6">Jewellery · Hair accessories · Gifts</p>
@@ -24,9 +24,7 @@ export default function HeroSection() {
 
         {/* Editorial image */}
         <div className="lg:col-span-6 xl:col-start-7 xl:col-span-6 order-1 lg:order-2 relative">
-          <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[560px] aspect-[4/5] lg:aspect-[5/6]">
-            {/* Thin offset frame */}
-            <div className="hidden sm:block absolute inset-0 -translate-x-5 translate-y-5 border border-[var(--color-rose)] pointer-events-none" aria-hidden="true" />
+          <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[440px] aspect-[3/4] lg:w-auto lg:max-w-none lg:h-[min(calc(100svh-12rem),620px)]">
             <div className="absolute inset-0 bg-[var(--color-blush-deep)]">
             {SITE.heroImage ? (
               <img src={optimisedImage(SITE.heroImage, 1200)} alt="Gold crystal leaf necklace, bracelet, bangle and earrings from Essence by Achiaa" className="w-full h-full object-cover" fetchpriority="high" />
