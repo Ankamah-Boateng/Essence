@@ -9,13 +9,41 @@ import { SITE } from '../data/site'
 import { whatsappLink } from '../lib/format'
 import { WhatsAppIcon, TikTokIcon, SnapchatIcon, InstagramIcon } from '../components/SocialIcons'
 
-function PageHeader({ eyebrow, title, intro }) {
+const HEADER_PHOTOS = {
+  about: ['v1797797636/essence/products/mprrxkkxawycimozgjxv.jpg', 'v1797797619/essence/products/fy1wu087xjjokyxiixnj.jpg', 'v1797797644/essence/products/tfoomnfbeumai5avegdl.jpg', 'v1797797623/essence/products/aseserlx3nbqcyvp6gah.jpg'],
+  contact: ['v1797797643/essence/products/cv0tzmu58eh1dszoibzi.jpg', 'v1797797625/essence/products/zgm7nnorflicyog2zmxg.jpg', 'v1797797647/essence/products/uwwz7klbsnqrjjif788o.jpg', 'v1797797632/essence/products/whrc1e5cvyojevrrsfun.jpg'],
+  collections: ['v1797797633/essence/products/hsae9rhrjynngi1spmqp.jpg', 'v1797797646/essence/products/bnebodgkdafvpo5jagyy.jpg', 'v1797797623/essence/products/aseserlx3nbqcyvp6gah.jpg', 'v1797797636/essence/products/mprrxkkxawycimozgjxv.jpg'],
+}
+
+// A small tilted photo "print" with a white border, used to decorate page headers.
+function Print({ path, className }) {
   return (
-    <section className="bg-[var(--color-blush)] border-b border-[var(--color-line)]">
-      <div className="container-x py-16 sm:py-24 text-center">
+    <div className={`absolute bg-white p-2 shadow-[0_12px_30px_-12px_rgba(36,32,32,0.35)] ${className}`}>
+      <img src={optimisedImage(`https://res.cloudinary.com/ssoufwjz/image/upload/${path}`, 360)} alt="" loading="lazy" className="w-full h-full object-cover" />
+    </div>
+  )
+}
+
+function PageHeader({ eyebrow, title, intro, photos = 'about' }) {
+  const [a, b, c, d] = HEADER_PHOTOS[photos] || HEADER_PHOTOS.about
+  return (
+    <section className="relative overflow-hidden bg-[var(--color-blush)] border-b border-[var(--color-line)]">
+      {/* Decorative photos on wide screens */}
+      <div className="hidden lg:block pointer-events-none" aria-hidden="true">
+        <Print path={a} className="w-44 h-56 left-[5%] top-10 -rotate-6" />
+        <Print path={b} className="w-36 h-44 left-[15%] bottom-8 rotate-3" />
+        <Print path={c} className="w-44 h-56 right-[5%] top-12 rotate-6" />
+        <Print path={d} className="w-36 h-44 right-[15%] bottom-6 -rotate-3" />
+      </div>
+      {/* Floral line art on smaller screens */}
+      <FloralSprig className="lg:hidden absolute -left-4 bottom-0 w-24 text-[var(--color-rose)] opacity-40" />
+      <FloralSprig className="lg:hidden absolute -right-4 bottom-0 w-24 text-[var(--color-rose)] opacity-40 -scale-x-100" />
+
+      <div className="relative container-x py-16 sm:py-24 lg:py-28 text-center">
         <p className="eyebrow mb-4">{eyebrow}</p>
         <h1 className="text-[2.6rem] sm:text-[3.6rem]">{title}</h1>
-        {intro && <p className="mt-5 text-[var(--color-dark-light)] max-w-xl mx-auto leading-relaxed">{intro}</p>}
+        {intro && <p className="mt-5 text-[var(--color-dark-light)] max-w-md mx-auto leading-relaxed">{intro}</p>}
+        <Divider className="mt-7" />
       </div>
     </section>
   )
@@ -80,7 +108,7 @@ export function Contact() {
   const { socials } = SITE
   return (
     <>
-      <PageHeader eyebrow="We'd love to hear from you" title="Contact us" intro="Questions about a product, a custom order or delivery? The quickest way to reach us is WhatsApp." />
+      <PageHeader eyebrow="We'd love to hear from you" title="Contact us" intro="Questions about a product, a custom order or delivery? The quickest way to reach us is WhatsApp." photos="contact" />
 
       <section className="container-x py-20 sm:py-24 grid lg:grid-cols-12 gap-12 lg:gap-20">
         <div className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-[var(--color-line)] border border-[var(--color-line)] self-start">
@@ -126,7 +154,7 @@ export function Collections() {
   usePageTitle('Collections')
   return (
     <>
-      <PageHeader eyebrow="Explore" title="Collections" intro="Four little worlds of beautiful things. Find yours." />
+      <PageHeader eyebrow="Explore" title="Collections" intro="Four little worlds of beautiful things. Find yours." photos="collections" />
       <FeaturedCategories title="All collections" eyebrow="Browse" />
       <PromoBanner />
     </>
