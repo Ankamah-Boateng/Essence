@@ -8,9 +8,9 @@ export const SITE = {
   currency: 'GH₵',
 
   // WhatsApp number in international format, digits only (used for orders).
-  whatsappNumber: '233542450880',
-  phoneDisplay: '0542 450 880',
-  phoneHref: 'tel:+233542450880',
+  whatsappNumber: '233540361544',
+  phoneDisplay: '054 036 1544',
+  phoneHref: 'tel:+233540361544',
   email: '', // e.g. 'hello@essencebyachiaa.com' — left empty until confirmed
   location: 'Ghana',
 
