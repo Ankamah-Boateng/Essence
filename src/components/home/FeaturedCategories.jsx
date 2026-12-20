@@ -3,8 +3,16 @@ import { ArrowRight } from 'lucide-react'
 import { CATEGORIES } from '../../data/site'
 import ProductImage from '../ProductImage'
 import SectionHeader from '../SectionHeader'
+import { useProducts } from '../../hooks/useProducts'
 
 export default function FeaturedCategories({ title = 'Shop by category', eyebrow = 'The collections' }) {
+  const { products, isSample } = useProducts()
+  // A category without its own picture borrows the photo of its newest real product.
+  const imageFor = (c) =>
+    c.image ||
+    (!isSample && [...products].sort((a, b) => b.createdAt - a.createdAt).find((p) => p.category === c.name && p.imageUrl)?.imageUrl) ||
+    ''
+
   return (
     <section className="py-20 sm:py-28">
       <div className="container-x">
@@ -13,7 +21,8 @@ export default function FeaturedCategories({ title = 'Shop by category', eyebrow
           {CATEGORIES.map((c, i) => (
             <Link key={c.slug} to={`/shop?category=${c.slug}`} className="group block reveal" style={{ animationDelay: `${i * 80}ms` }}>
               <ProductImage
-                src={c.image}
+                src={imageFor(c)}
+                width={600}
                 alt={c.name}
                 category={c.name}
                 className="aspect-[3/4]"

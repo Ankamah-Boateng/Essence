@@ -14,7 +14,7 @@ export default function HeroSection() {
             Bringing out the <em className="text-[var(--color-rose-dark)]">wonderful</em> &amp; beautiful you.
           </h1>
           <p className="mt-6 max-w-md text-[var(--color-dark-light)] leading-relaxed">
-            Thoughtfully chosen jewelleries, hair accessories, gift packages and personalised pieces — for you, and for the people you love.
+            Thoughtfully chosen jewelleries, hair accessories, gift packages and personalised pieces, for you, and for the people you love.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/shop" className="btn-primary">Shop now</Link>

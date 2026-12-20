@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Link to="/" aria-label="Home"><Wordmark light /></Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
-              Jewelleries, hair accessories, gift packages and customised pieces — chosen with care to bring out the wonderful and beautiful you.
+              Jewelleries, hair accessories, gift packages and customised pieces, chosen with care to bring out the wonderful and beautiful you.
             </p>
             <div className="mt-7 flex items-center gap-3">
               <a href={whatsappLink("Hi! I'd like to know more about your products.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 grid place-items-center border border-white/20 hover:border-white/60 transition-colors"><WhatsAppIcon /></a>

@@ -22,7 +22,7 @@ export function PromoBanner() {
             <p className="eyebrow !text-[var(--color-blush-deep)] mb-5">Gift packages</p>
             <h2 className="text-[2.2rem] sm:text-[3rem] leading-[1.08]">The art of <em className="text-[var(--color-blush-deep)]">thoughtful</em> giving.</h2>
             <p className="mt-6 text-white/70 leading-relaxed">
-              Curated boxes for birthdays, anniversaries, bridal parties and simple thank-yous — and we can personalise them for the one you're celebrating.
+              Curated boxes for birthdays, anniversaries, bridal parties and simple thank-yous. We can also personalise them for the one you're celebrating.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/shop?category=gift-packages" className="btn-ghost">Shop gift packages</Link>
@@ -44,7 +44,7 @@ export function BrandIntro() {
       <div className="container-x max-w-3xl text-center">
         <p className="script text-[2.4rem] sm:text-[3rem] leading-none mb-6">Welcome</p>
         <h2 className="text-[1.7rem] sm:text-[2.3rem] leading-snug">
-          Essence by Achiaa is a little boutique for the details that make you feel like <em className="text-[var(--color-rose-dark)]">you</em> — and the gifts that tell someone they're loved.
+          Essence by Achiaa is a little shop for the details that make you feel like <em className="text-[var(--color-rose-dark)]">you</em>, and the gifts that tell someone they're loved.
         </h2>
         <Divider className="my-9" />
         <Link to="/about" className="eyebrow link-underline !text-[var(--color-charcoal)]">Read our story</Link>

@@ -12,7 +12,7 @@ export function makeOrderRef() {
 // Plain-text order used for the WhatsApp message.
 export function orderToText(order) {
   const delivery = DELIVERY_OPTIONS.find((d) => d.id === order.customer.deliveryOption)
-  const lines = order.lines.map((l, i) => `${i + 1}. ${l.name} × ${l.qty} — ${formatPrice(l.lineTotal)}`)
+  const lines = order.lines.map((l, i) => `${i + 1}. ${l.name} × ${l.qty}: ${formatPrice(l.lineTotal)}`)
   return [
     `Hello ${SITE.name}! I'd like to place an order.`,
     '',

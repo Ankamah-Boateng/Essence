@@ -26,7 +26,7 @@ export function StatusBadge({ status }) {
 }
 
 function formatDate(ms) {
-  if (!ms) return '—'
+  if (!ms) return 'Not set'
   return new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 }
 
@@ -332,7 +332,7 @@ function OrderDetail({ order, onClose, onStatus, onSaved, onDeleted }) {
           {/* Private note */}
           <section>
             <label htmlFor="adminNote" className="form-label">Private note</label>
-            <textarea id="adminNote" rows={3} value={adminNote} onChange={(e) => setAdminNote(e.target.value)} placeholder="Only you can see this — e.g. paid via MoMo, rider details" className="form-input" />
+            <textarea id="adminNote" rows={3} value={adminNote} onChange={(e) => setAdminNote(e.target.value)} placeholder="Only you can see this, e.g. paid via MoMo, rider details" className="form-input" />
           </section>
 
           <div className="flex gap-3">

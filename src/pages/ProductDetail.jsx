@@ -96,7 +96,7 @@ export default function ProductDetail() {
                     <span aria-live="polite">{qty}</span>
                     <button onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} disabled={qty >= MAX_QTY} aria-label="Increase quantity"><Plus size={14} /></button>
                   </div>
-                  <button className="btn-primary flex-1 min-w-[180px]" onClick={() => handleAdd(false)}>Add to bag — {formatPrice(product.price * qty)}</button>
+                  <button className="btn-primary flex-1 min-w-[180px]" onClick={() => handleAdd(false)}>Add to bag · {formatPrice(product.price * qty)}</button>
                 </div>
                 <button className="btn-outline w-full mt-3" onClick={() => handleAdd(true)}>Buy now</button>
               </>

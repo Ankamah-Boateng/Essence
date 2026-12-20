@@ -44,12 +44,12 @@ export function About() {
           {/* Edit the story below to reflect the brand in Achiaa's own words. */}
           <div className="mt-7 space-y-5 text-[var(--color-dark-light)] leading-relaxed">
             <p>Essence by Achiaa began with a simple belief: everyone deserves to feel wonderful in the little things they wear and give.</p>
-            <p>We bring together delicate jewelleries, pretty hair accessories, thoughtful gift packages and personalised pieces — each one chosen for its quality, its charm and the smile it brings.</p>
+            <p>We bring together delicate jewelleries, pretty hair accessories, thoughtful gift packages and personalised pieces, each one chosen for its quality, its charm and the smile it brings.</p>
             <p>Whether you're treating yourself or celebrating someone special, we're here to help you find something that feels just right.</p>
           </div>
           <Divider className="!justify-start my-9" />
           <div className="flex flex-wrap gap-3">
-            <Link to="/shop" className="btn-primary">Shop the boutique</Link>
+            <Link to="/shop" className="btn-primary">Visit the shop</Link>
             <Link to="/contact" className="btn-outline">Get in touch</Link>
           </div>
         </div>
@@ -60,7 +60,7 @@ export function About() {
           {[
             ['Handpicked', 'Every piece is chosen with care, for quality you can feel.'],
             ['Personal', 'From gift notes to custom names, we make it yours.'],
-            ['Here for you', 'Real people, quick replies — just message us on WhatsApp.'],
+            ['Here for you', 'Real people, quick replies. Just message us on WhatsApp.'],
           ].map(([t, d]) => (
             <div key={t}>
               <h3 className="text-2xl">{t}</h3>
@@ -86,7 +86,7 @@ export function Contact() {
           {[
             { icon: MessageCircle, title: 'WhatsApp', text: 'Orders, questions & custom requests', action: <a href={whatsappLink("Hi! I'd like to know more about your products.")} target="_blank" rel="noopener noreferrer" className="link-underline">Start a chat</a> },
             { icon: Phone, title: 'Call us', text: SITE.phoneDisplay, action: <a href={SITE.phoneHref} className="link-underline">Call now</a> },
-            { icon: MapPin, title: 'Delivery', text: 'Across Ghana — fee confirmed when you order', action: <Link to="/shop" className="link-underline">Start shopping</Link> },
+            { icon: MapPin, title: 'Delivery', text: 'Across Ghana, fee confirmed when you order', action: <Link to="/shop" className="link-underline">Start shopping</Link> },
             { icon: Clock, title: 'Replies', text: 'We respond to messages as quickly as we can', action: null },
           ].map(({ icon: Icon, title, text, action }) => (
             <div key={title} className="bg-[var(--color-ivory)] p-8">
@@ -125,7 +125,7 @@ export function Collections() {
   usePageTitle('Collections')
   return (
     <>
-      <PageHeader eyebrow="Explore" title="Collections" intro="Four little worlds of beautiful things — find yours." />
+      <PageHeader eyebrow="Explore" title="Collections" intro="Four little worlds of beautiful things. Find yours." />
       <FeaturedCategories title="All collections" eyebrow="Browse" />
       <PromoBanner />
     </>

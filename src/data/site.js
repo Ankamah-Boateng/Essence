@@ -44,7 +44,7 @@ export const CATEGORIES = [
     slug: 'jewelleries',
     name: 'Jewelleries',
     blurb: 'Delicate pieces for everyday elegance',
-    image: '',
+    image: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797797630/essence/products/wc8o86ter8pdigkncmhf.jpg',
   },
   {
     slug: 'hair-accessories',
@@ -101,7 +101,7 @@ export const PAYMENT_METHODS = [
 // with real customer feedback and remove `sample: true`.
 export const TESTIMONIALS = [
   {
-    quote: 'Replace this with a real customer review — what they bought and how it made them feel.',
+    quote: 'Replace this with a real customer review: what they bought and how it made them feel.',
     name: 'Customer name',
     detail: 'Jewelleries',
     sample: true,

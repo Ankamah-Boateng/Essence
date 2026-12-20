@@ -59,7 +59,7 @@ export default function Shop() {
       {/* Header */}
       <section className="bg-[var(--color-blush)] border-b border-[var(--color-line)]">
         <div className="container-x py-14 sm:py-20 text-center">
-          <p className="eyebrow mb-4">{category ? 'Collection' : 'The boutique'}</p>
+          <p className="eyebrow mb-4">{category ? 'Collection' : 'The shop'}</p>
           <h1 className="text-[2.6rem] sm:text-[3.4rem]">{category ? category.name : 'Shop all'}</h1>
           <p className="mt-4 text-[var(--color-dark-light)] max-w-lg mx-auto">
             {category ? category.blurb : 'Jewelleries, hair accessories, gift packages and personalised pieces.'}
@@ -124,7 +124,7 @@ export default function Shop() {
             <div className="text-center py-20">
               <h2 className="text-2xl">No products found</h2>
               <p className="mt-3 text-[var(--color-gray)]">
-                {query ? `Nothing matches “${query}”.` : 'Nothing in this collection yet — check back soon.'}
+                {query ? `Nothing matches “${query}”.` : 'Nothing in this collection yet. Check back soon.'}
               </p>
               <button className="btn-outline mt-8" onClick={() => setParams({}, { replace: true })}>Clear filters</button>
             </div>

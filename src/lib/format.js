@@ -2,7 +2,7 @@ import { SITE } from '../data/site'
 
 export function formatPrice(value) {
   const n = Number(value)
-  if (!Number.isFinite(n)) return `${SITE.currency} —`
+  if (!Number.isFinite(n)) return 'Price on request'
   return `${SITE.currency} ${n.toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 

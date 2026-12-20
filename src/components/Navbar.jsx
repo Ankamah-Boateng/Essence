@@ -95,7 +95,7 @@ export default function Navbar() {
           </div>
 
           {/* Centre: wordmark */}
-          <Link to="/" aria-label={`${SITE.name} — home`} className="justify-self-center">
+          <Link to="/" aria-label={`${SITE.name} home`} className="justify-self-center">
             <Wordmark />
           </Link>
 
