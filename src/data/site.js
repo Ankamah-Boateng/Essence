@@ -33,7 +33,7 @@ export const SITE = {
   // Optional editorial images. Put files in /public/images and set the paths,
   // e.g. heroImage: '/images/hero.jpg'. Empty values show a styled placeholder.
   heroImage: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797797650/essence/products/bkd7xwgmmbvhns8amrcv.jpg',
-  aboutImage: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797799801/essence/site/oxdafjtlisgwkyi7mppc.png',
+  aboutImage: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797799932/essence/site/fz8iomoyqqziao0ediav.png',
   promoImage: '',
 }
 
