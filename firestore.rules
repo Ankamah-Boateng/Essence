@@ -2,8 +2,11 @@ rules_version = '2';
 
 // Essence by Achiaa — Firestore security rules
 //   • Anyone can read products and announcements.
-//   • Anyone can PLACE an order (create only, validated), but cannot read others' orders.
-//   • Only admins (a document at admins/{uid}) can manage products, announcements and orders.
+//   • Anyone can PLACE an order (create only, validated). A signed-in customer's
+//     order carries their uid and they can read their own orders, nobody else's.
+//   • Customers can read and edit only their own profile (users/{uid}).
+//   • Only admins (a document at admins/{uid}) can manage products, announcements,
+//     orders and private order notes.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -20,7 +23,8 @@ service cloud.firestore {
       let d = request.resource.data;
       return ref.matches('EBA-[0-9]{6}-[A-Z0-9]{6}')
         && d.keys().hasOnly(['ref', 'items', 'itemCount', 'subtotal', 'deliveryFee', 'customer',
-                             'paymentMethod', 'status', 'createdAt', 'updatedAt'])
+                             'paymentMethod', 'status', 'createdAt', 'updatedAt', 'userId'])
+        && (!('userId' in d) || (request.auth != null && d.userId == request.auth.uid))
         && d.ref == ref
         && d.status == 'new'
         && d.createdAt == request.time
@@ -42,6 +46,24 @@ service cloud.firestore {
         && isShortString(d.customer.notes, 0, 1500);
     }
 
+    function validProfile() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'phone', 'deliveryOption', 'address', 'wishlist', 'cart', 'updatedAt'])
+        && (!('name' in d) || isShortString(d.name, 0, 120))
+        && (!('phone' in d) || isShortString(d.phone, 0, 30))
+        && (!('deliveryOption' in d) || isShortString(d.deliveryOption, 0, 60))
+        && (!('address' in d) || isShortString(d.address, 0, 500))
+        && (!('wishlist' in d) || (d.wishlist is list && d.wishlist.size() <= 200))
+        && (!('cart' in d) || (d.cart is list && d.cart.size() <= 50))
+        && d.updatedAt == request.time;
+    }
+
+    // Customer profiles: name, delivery details, wishlist and saved bag.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && validProfile();
+    }
+
     // Admin list. Users may only check their own entry; entries are added in the console.
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
@@ -60,7 +82,13 @@ service cloud.firestore {
 
     match /orders/{ref} {
       allow create: if validNewOrder(ref);
-      allow read, update, delete: if isAdmin();
+      allow read: if isAdmin() || (request.auth != null && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Private admin notes about an order. Never visible to customers.
+    match /orderNotes/{ref} {
+      allow read, write: if isAdmin();
     }
   }
 }

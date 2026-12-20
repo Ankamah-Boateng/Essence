@@ -43,6 +43,14 @@ Firebase Storage needs the paid Blaze plan, so product photos are hosted on Clou
 
 Photos are resized before upload and served compressed, in the best format for each browser. Deleting a product doesn't delete its photo on Cloudinary; you can tidy those up in the Cloudinary **Media Library**.
 
+### Customer accounts (Google sign-in)
+Customers can create an account with email and password, or with **Continue with Google**. Google sign-in has to be switched on once:
+1. [Firebase console](https://console.firebase.google.com/project/essence-7a0a6/authentication/providers) → **Authentication → Sign-in method → Add new provider → Google**.
+2. Turn on **Enable**, choose a **support email**, and click **Save**.
+3. When the site goes live on its own domain, add that domain under **Authentication → Settings → Authorized domains**.
+
+Customer data is private: each customer can only see their own profile, wishlist, bag and orders. Your private order notes are stored separately and are never visible to customers.
+
 ### Re-deploying rules after changes
 ```bash
 npx firebase-tools deploy --only firestore:rules,firestore:indexes --project essence-7a0a6

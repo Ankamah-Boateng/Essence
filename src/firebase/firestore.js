@@ -12,7 +12,11 @@ import {
   where,
   orderBy,
   serverTimestamp,
-  limit
+  limit,
+  onSnapshot,
+  arrayUnion,
+  arrayRemove,
+  deleteField
 } from 'firebase/firestore'
 
 // ==================== PRODUCTS ====================
@@ -160,6 +164,49 @@ export async function updateOrder(id, data) {
 
 export async function deleteOrder(id) {
   await deleteDoc(doc(db, 'orders', id))
+  await deleteDoc(doc(db, 'orderNotes', id)).catch(() => {})
+}
+
+// Private admin notes live in their own admin-only collection, so customers
+// who can read their own orders never see them.
+export async function getOrderNotes() {
+  const snapshot = await getDocs(collection(db, 'orderNotes'))
+  return Object.fromEntries(snapshot.docs.map(d => [d.id, d.data().note || '']))
+}
+
+export async function saveOrderNote(ref, note) {
+  await setDoc(doc(db, 'orderNotes', ref), { note, updatedAt: serverTimestamp() })
+  // Clear any note saved on the order itself by an older version of the dashboard.
+  await updateDoc(doc(db, 'orders', ref), { adminNote: deleteField() }).catch(() => {})
+}
+
+// A signed-in customer's own orders, newest first.
+export async function getMyOrders(uid) {
+  const snapshot = await getDocs(query(collection(db, 'orders'), where('userId', '==', uid)))
+  return snapshot.docs
+    .map(d => {
+      const data = d.data()
+      return { id: d.id, ...data, createdAt: data.createdAt?.toMillis ? data.createdAt.toMillis() : null }
+    })
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+}
+
+// ==================== CUSTOMER PROFILES ====================
+// users/{uid}: { name, phone, deliveryOption, address, wishlist: [productId], cart: [item] }
+
+export function watchUserProfile(uid, onChange, onError) {
+  return onSnapshot(doc(db, 'users', uid), (snap) => onChange(snap.exists() ? snap.data() : {}), onError)
+}
+
+export async function saveUserProfile(uid, data) {
+  await setDoc(doc(db, 'users', uid), { ...data, updatedAt: serverTimestamp() }, { merge: true })
+}
+
+export async function setWishlisted(uid, productId, on) {
+  await setDoc(doc(db, 'users', uid), {
+    wishlist: on ? arrayUnion(productId) : arrayRemove(productId),
+    updatedAt: serverTimestamp(),
+  }, { merge: true })
 }
 
 // ==================== ADMINS ====================

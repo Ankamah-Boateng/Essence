@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { CheckCircle2, Lock } from 'lucide-react'
 import { OrderSummary } from './Cart'
@@ -7,6 +7,8 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { DELIVERY_OPTIONS, PAYMENT_METHODS, SITE } from '../data/site'
 import { makeOrderRef, submitOrder } from '../lib/orders'
 import { WhatsAppIcon } from '../components/SocialIcons'
+import { useAuth } from '../context/AuthContext'
+import { saveUserProfile } from '../firebase/firestore'
 
 const EMPTY = { fullName: '', phone: '', email: '', deliveryOption: '', address: '', notes: '' }
 
@@ -39,6 +41,23 @@ export default function Checkout() {
   const [payment, setPayment] = useState(PAYMENT_METHODS.find((m) => m.enabled)?.id)
   const [submitting, setSubmitting] = useState(false)
   const [placed, setPlaced] = useState(null)
+  const { user, profile } = useAuth()
+  const [saveDetails, setSaveDetails] = useState(true)
+  const prefilled = useRef(false)
+
+  // Fill in a signed-in customer's saved details (only empty fields, once).
+  useEffect(() => {
+    if (!user || !profile || prefilled.current) return
+    prefilled.current = true
+    setForm((f) => ({
+      ...f,
+      fullName: f.fullName || profile.name || user.displayName || '',
+      phone: f.phone || profile.phone || '',
+      email: f.email || user.email || '',
+      deliveryOption: f.deliveryOption || profile.deliveryOption || '',
+      address: f.address || profile.address || '',
+    }))
+  }, [user, profile])
 
   const set = (k) => (e) => {
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -63,6 +82,15 @@ export default function Checkout() {
         subtotal,
         customer: { ...form, fullName: form.fullName.trim(), address: form.address.trim(), notes: form.notes.trim() },
         paymentMethod: payment,
+        userId: user?.uid,
+      }
+      if (user && saveDetails) {
+        saveUserProfile(user.uid, {
+          name: order.customer.fullName.slice(0, 120),
+          phone: order.customer.phone.trim().slice(0, 30),
+          deliveryOption: order.customer.deliveryOption,
+          address: order.customer.address.slice(0, 500),
+        }).catch(() => {})
       }
       const res = await submitOrder(order)
       if (res.redirectUrl) {
@@ -94,7 +122,10 @@ export default function Checkout() {
             <WhatsAppIcon width={16} height={16} /> Open WhatsApp again
           </a>
         )}
-        <div className="mt-6"><Link to="/shop" className="eyebrow link-underline !text-[var(--color-charcoal)]">Continue shopping</Link></div>
+        <div className="mt-6 flex flex-wrap justify-center gap-8">
+          {user && <Link to="/account" className="eyebrow link-underline !text-[var(--color-charcoal)]">Track it in My orders</Link>}
+          <Link to="/shop" className="eyebrow link-underline !text-[var(--color-charcoal)]">Continue shopping</Link>
+        </div>
       </div>
     )
   }
@@ -106,7 +137,12 @@ export default function Checkout() {
 
   return (
     <div className="container-x py-12 sm:py-16">
-      <h1 className="text-[2.4rem] sm:text-[3rem] mb-10">Checkout</h1>
+      <h1 className="text-[2.4rem] sm:text-[3rem] mb-4">Checkout</h1>
+      <p className="mb-10 text-sm text-[var(--color-gray)]">
+        {user
+          ? <>Signed in as {user.email}. This order will appear in <Link to="/account" className="link-underline">My orders</Link>.</>
+          : <>Checking out as a guest. <Link to="/login?next=/checkout" className="link-underline text-[var(--color-charcoal)]">Sign in</Link> to track your order and fill in your details automatically.</>}
+      </p>
 
       <form onSubmit={handleSubmit} noValidate className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div className="lg:col-span-7 flex flex-col gap-12">
@@ -142,6 +178,12 @@ export default function Checkout() {
               <Field id="notes" label="Order notes" optional>
                 <textarea id="notes" rows={4} placeholder="Gift message, personalisation (e.g. name for a custom necklace), preferred delivery time…" className="form-input" value={form.notes} onChange={set('notes')} />
               </Field>
+              {user && (
+                <label className="flex items-center gap-3 text-sm cursor-pointer">
+                  <input type="checkbox" checked={saveDetails} onChange={(e) => setSaveDetails(e.target.checked)} className="accent-[var(--color-charcoal)]" />
+                  Save these details to my account for next time
+                </label>
+              )}
             </div>
           </fieldset>
 

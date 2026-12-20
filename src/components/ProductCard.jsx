@@ -4,6 +4,7 @@ import ProductImage from './ProductImage'
 import { formatPrice } from '../lib/format'
 import { useCart } from '../context/CartContext'
 import { notifyAdded } from './AddedToast'
+import WishlistButton from './WishlistButton'
 
 export default function ProductCard({ product }) {
   const { id, name, price, category, imageUrl, isNewArrival, inStock } = product
@@ -33,6 +34,11 @@ export default function ProductCard({ product }) {
             <span className="badge">New</span>
           ) : null}
         </div>
+
+        <WishlistButton
+          product={product}
+          className="absolute top-2.5 right-2.5 w-9 h-9 grid place-items-center rounded-full bg-[var(--color-ivory)]/90 border-0 cursor-pointer text-[var(--color-charcoal)] hover:text-[var(--color-rose-dark)] shadow-sm"
+        />
 
         {inStock && (
           <button

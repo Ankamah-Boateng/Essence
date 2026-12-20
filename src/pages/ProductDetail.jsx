@@ -9,6 +9,7 @@ import { useProduct } from '../hooks/useProducts'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { formatPrice, whatsappLink } from '../lib/format'
 import { categoryByName } from '../data/site'
+import WishlistButton from '../components/WishlistButton'
 import { WhatsAppIcon } from '../components/SocialIcons'
 
 export default function ProductDetail() {
@@ -105,6 +106,7 @@ export default function ProductDetail() {
                 <WhatsAppIcon width={15} height={15} /> Ask when it's back
               </a>
             )}
+            <WishlistButton product={product} withLabel className="mt-5 mr-6 inline-flex items-center gap-2 text-sm bg-transparent border-0 p-0 cursor-pointer text-[var(--color-dark-light)] hover:text-[var(--color-charcoal)]" />
             <a href={whatsappLink(askText)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm link-underline text-[var(--color-dark-light)]">
               <MessageCircle size={15} strokeWidth={1.5} /> Questions? Ask us on WhatsApp
             </a>

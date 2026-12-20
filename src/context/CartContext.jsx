@@ -1,9 +1,23 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from './AuthContext'
+import { saveUserProfile } from '../firebase/firestore'
 
 const STORAGE_KEY = 'essence-cart-v1'
 const MAX_QTY = 20
 
 const CartContext = createContext(null)
+
+const key = (list) => JSON.stringify(list || [])
+
+// Combine two bags, keeping the larger quantity of any product in both.
+function mergeBags(a, b) {
+  const map = new Map()
+  for (const i of [...a, ...b]) {
+    const prev = map.get(i.id)
+    map.set(i.id, prev ? { ...prev, qty: Math.min(MAX_QTY, Math.max(prev.qty, i.qty)) } : i)
+  }
+  return [...map.values()].slice(0, 50)
+}
 
 function readStored() {
   try {
@@ -21,6 +35,45 @@ export function CartProvider({ children }) {
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)) } catch { /* storage full or blocked */ }
   }, [items])
+
+  // Signed-in customers: the bag is saved to their account and follows them
+  // across devices. A guest bag is merged in when they sign in.
+  const { user, profile } = useAuth()
+  const syncedUid = useRef(null)   // uid whose saved bag has been merged
+  const lastRemote = useRef(null)  // the bag as last seen in / sent to the account
+  const prevUid = useRef(undefined)
+
+  useEffect(() => {
+    const uid = user?.uid || null
+    // Signing out empties the bag on this device.
+    if (prevUid.current && !uid) { setItems([]); syncedUid.current = null; lastRemote.current = null }
+    if (user !== undefined) prevUid.current = uid
+  }, [user])
+
+  useEffect(() => {
+    if (!user || !profile) return
+    const remote = Array.isArray(profile.cart) ? profile.cart : []
+    if (syncedUid.current !== user.uid) {
+      syncedUid.current = user.uid
+      lastRemote.current = key(remote)
+      setItems((local) => mergeBags(remote, local))
+      return
+    }
+    // A change made on another device.
+    if (key(remote) !== lastRemote.current) {
+      lastRemote.current = key(remote)
+      setItems(remote)
+    }
+  }, [user, profile])
+
+  useEffect(() => {
+    if (!user || syncedUid.current !== user.uid || key(items) === lastRemote.current) return undefined
+    const t = setTimeout(() => {
+      lastRemote.current = key(items)
+      saveUserProfile(user.uid, { cart: items }).catch((err) => console.warn('Bag not saved to account:', err?.message || err))
+    }, 600)
+    return () => clearTimeout(t)
+  }, [items, user])
 
   // Keep tabs in sync.
   useEffect(() => {

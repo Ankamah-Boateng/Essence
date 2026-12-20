@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { CartProvider } from './context/CartContext.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
 import Shop from './pages/Shop.jsx'
@@ -14,10 +15,12 @@ import ProtectedRoute from './components/ProtectedRoute.jsx'
 // Admin & account pages load on demand so shoppers don't download them.
 const AdminLogin = lazy(() => import('./pages/AdminLogin.jsx'))
 const UserLogin = lazy(() => import('./pages/UserLogin.jsx'))
+const Account = lazy(() => import('./pages/Account.jsx'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard.jsx'))
 
 export default function App() {
   return (
+    <AuthProvider>
     <CartProvider>
       <Toaster
         position="bottom-center"
@@ -44,11 +47,13 @@ export default function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<UserLogin />} />
+          <Route path="/register" element={<UserLogin mode="register" />} />
+          <Route path="/account" element={<Account />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
         {/* Accounts & admin */}
-        <Route path="/login" element={<UserLogin />} />
         <Route path="/admin" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
@@ -61,5 +66,6 @@ export default function App() {
       </Routes>
       </Suspense>
     </CartProvider>
+    </AuthProvider>
   )
 }

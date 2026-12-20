@@ -66,6 +66,7 @@ async function saveOrder(order) {
       notes: order.customer.notes || '',
     },
     paymentMethod: order.paymentMethod,
+    ...(order.userId ? { userId: order.userId } : {}),
   }
   try {
     await Promise.race([

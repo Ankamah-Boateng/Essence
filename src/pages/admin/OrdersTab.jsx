@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { ClipboardList, Search, X, Phone, Trash2, RefreshCw, MapPin, StickyNote } from 'lucide-react'
-import { getAllOrders, updateOrder, deleteOrder, ORDER_STATUSES } from '../../firebase/firestore'
+import { getAllOrders, getOrderNotes, saveOrderNote, updateOrder, deleteOrder, ORDER_STATUSES } from '../../firebase/firestore'
 import { formatPrice } from '../../lib/format'
 import { WhatsAppIcon } from '../../components/SocialIcons'
 
@@ -52,7 +52,8 @@ export default function OrdersTab() {
     setLoading(true)
     setError('')
     try {
-      setOrders(await getAllOrders())
+      const [list, notes] = await Promise.all([getAllOrders(), getOrderNotes().catch(() => ({}))])
+      setOrders(list.map((o) => ({ ...o, adminNote: notes[o.id] ?? o.adminNote ?? '' })))
     } catch (err) {
       console.error(err)
       setError('Could not load orders. Check that Firestore is set up and your account is an admin (see ADMIN_SETUP.md).')
@@ -226,7 +227,8 @@ function OrderDetail({ order, onClose, onStatus, onSaved, onDeleted }) {
     if (fee !== null && (!Number.isFinite(fee) || fee < 0)) { toast.error('Enter a valid delivery fee'); return }
     setSaving(true)
     try {
-      await updateOrder(order.id, { deliveryFee: fee, adminNote })
+      await updateOrder(order.id, { deliveryFee: fee })
+      if (adminNote !== (order.adminNote || '')) await saveOrderNote(order.id, adminNote)
       onSaved({ deliveryFee: fee, adminNote })
       toast.success('Order saved')
     } catch {
