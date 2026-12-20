@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { ClipboardList, Search, X, Phone, Trash2, RefreshCw, MapPin, StickyNote } from 'lucide-react'
-import { getAllOrders, getOrderNotes, saveOrderNote, updateOrder, deleteOrder, ORDER_STATUSES } from '../../firebase/firestore'
+import { watchAllOrders, getOrderNotes, saveOrderNote, updateOrder, deleteOrder, ORDER_STATUSES } from '../../firebase/firestore'
 import { formatPrice } from '../../lib/format'
 import { WhatsAppIcon } from '../../components/SocialIcons'
 
@@ -48,21 +48,28 @@ export default function OrdersTab() {
   const [term, setTerm] = useState('')
   const [openId, setOpenId] = useState(null)
 
-  async function load() {
-    setLoading(true)
-    setError('')
-    try {
-      const [list, notes] = await Promise.all([getAllOrders(), getOrderNotes().catch(() => ({}))])
-      setOrders(list.map((o) => ({ ...o, adminNote: notes[o.id] ?? o.adminNote ?? '' })))
-    } catch (err) {
+  const [rawOrders, setRawOrders] = useState([])
+  const [notes, setNotes] = useState({})
+
+  // Orders update live; private notes are loaded separately (admin-only collection).
+  useEffect(() => watchAllOrders(
+    (list) => { setRawOrders(list); setError(''); setLoading(false) },
+    (err) => {
       console.error(err)
       setError('Could not load orders. Check that Firestore is set up and your account is an admin (see ADMIN_SETUP.md).')
-    } finally {
       setLoading(false)
     }
+  ), [])
+
+  async function load() {
+    setNotes(await getOrderNotes().catch(() => ({})))
   }
 
   useEffect(() => { load() }, [])
+
+  useEffect(() => {
+    setOrders(rawOrders.map((o) => ({ ...o, adminNote: notes[o.id] ?? o.adminNote ?? '' })))
+  }, [rawOrders, notes])
 
   const counts = useMemo(() => {
     const c = { all: orders.length }
@@ -95,6 +102,7 @@ export default function OrdersTab() {
 
   function patchLocal(id, data) {
     setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, ...data, updatedAt: Date.now() } : o)))
+    if (data.adminNote !== undefined) setNotes((n) => ({ ...n, [id]: data.adminNote }))
   }
 
   async function changeStatus(order, status) {

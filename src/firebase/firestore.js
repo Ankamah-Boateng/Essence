@@ -144,18 +144,26 @@ export async function createOrder(order) {
   return order.ref
 }
 
+function orderFromDoc(d) {
+  const data = d.data({ serverTimestamps: 'estimate' })
+  return {
+    id: d.id,
+    ...data,
+    createdAt: data.createdAt?.toMillis ? data.createdAt.toMillis() : null,
+    updatedAt: data.updatedAt?.toMillis ? data.updatedAt.toMillis() : null,
+  }
+}
+
 export async function getAllOrders() {
   const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'))
   const snapshot = await getDocs(q)
-  return snapshot.docs.map(d => {
-    const data = d.data()
-    return {
-      id: d.id,
-      ...data,
-      createdAt: data.createdAt?.toMillis ? data.createdAt.toMillis() : null,
-      updatedAt: data.updatedAt?.toMillis ? data.updatedAt.toMillis() : null,
-    }
-  })
+  return snapshot.docs.map(orderFromDoc)
+}
+
+// Live list of all orders for the admin: new orders appear without refreshing.
+export function watchAllOrders(onChange, onError) {
+  const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'))
+  return onSnapshot(q, (snap) => onChange(snap.docs.map(orderFromDoc)), onError)
 }
 
 export async function updateOrder(id, data) {
