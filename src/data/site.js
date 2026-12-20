@@ -26,8 +26,8 @@ export const SITE = {
   // Product photo uploads (Cloudinary, free plan). Fill in after creating the
   // account — see ADMIN_SETUP.md. Both values are safe to keep in the code.
   cloudinary: {
-    cloudName: '',     // e.g. 'essence-by-achiaa'
-    uploadPreset: '',  // an UNSIGNED upload preset, e.g. 'essence_products'
+    cloudName: 'ssoufwjz',
+    uploadPreset: 'essence_products', // unsigned preset
   },
 
   // Optional editorial images. Put files in /public/images and set the paths,
