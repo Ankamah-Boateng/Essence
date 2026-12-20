@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Phone, MessageCircle, MapPin, Clock } from 'lucide-react'
+import { Phone, MessageCircle, MapPin, Mail } from 'lucide-react'
 import FeaturedCategories from '../components/home/FeaturedCategories'
 import { PromoBanner } from '../components/home/Editorial'
 import { FloralSprig, Divider } from '../components/Decor'
@@ -117,7 +117,7 @@ export function Contact() {
             { icon: MessageCircle, title: 'WhatsApp', text: 'Orders, questions & custom requests', action: <a href={whatsappLink("Hi! I'd like to know more about your products.")} target="_blank" rel="noopener noreferrer" className="link-underline">Start a chat</a> },
             { icon: Phone, title: 'Call us', text: SITE.phoneDisplay, action: <a href={SITE.phoneHref} className="link-underline">Call now</a> },
             { icon: MapPin, title: 'Delivery', text: 'Across Ghana, fee confirmed when you order', action: <Link to="/shop" className="link-underline">Start shopping</Link> },
-            { icon: Clock, title: 'Replies', text: 'We respond to messages as quickly as we can', action: null },
+            { icon: Mail, title: 'Email', text: SITE.email, action: <a href={`mailto:${SITE.email}`} className="link-underline">Send an email</a> },
           ].map(({ icon: Icon, title, text, action }) => (
             <div key={title} className="bg-[var(--color-ivory)] p-8">
               <Icon size={22} strokeWidth={1.1} className="text-[var(--color-rose-dark)]" />

@@ -16,7 +16,7 @@ export const SITE = {
   whatsappNumber: '233540361544',
   phoneDisplay: '054 036 1544',
   phoneHref: 'tel:+233540361544',
-  email: '', // e.g. 'hello@essencebyachiaa.com' — left empty until confirmed
+  email: 'essencebyachiaa@gmail.com',
   location: 'Ghana',
 
   socials: {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Phone } from 'lucide-react'
+import { Phone, Mail } from 'lucide-react'
 import { Wordmark } from './Navbar'
 import { CATEGORIES, SITE } from '../data/site'
 import { whatsappLink } from '../lib/format'
@@ -68,6 +68,13 @@ export default function Footer() {
                   <WhatsAppIcon width={15} height={15} /> WhatsApp orders
                 </a>
               </li>
+              {SITE.email && (
+                <li>
+                  <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2.5 hover:text-white transition-colors break-all">
+                    <Mail size={15} strokeWidth={1.5} className="shrink-0" /> {SITE.email}
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
                   <TikTokIcon width={15} height={15} /> {socials.tiktok.handle}

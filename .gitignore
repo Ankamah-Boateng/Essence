@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local photo originals (personal photos; product images are hosted on Cloudinary)
+PICTURES/
