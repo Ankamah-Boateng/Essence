@@ -10,9 +10,10 @@ import { whatsappLink } from '../lib/format'
 import { WhatsAppIcon, TikTokIcon, SnapchatIcon, InstagramIcon } from '../components/SocialIcons'
 
 const HEADER_PHOTOS = {
-  about: ['v1797797636/essence/products/mprrxkkxawycimozgjxv.jpg', 'v1797797619/essence/products/fy1wu087xjjokyxiixnj.jpg', 'v1797797644/essence/products/tfoomnfbeumai5avegdl.jpg', 'v1797797623/essence/products/aseserlx3nbqcyvp6gah.jpg'],
-  contact: ['v1797797643/essence/products/cv0tzmu58eh1dszoibzi.jpg', 'v1797797625/essence/products/zgm7nnorflicyog2zmxg.jpg', 'v1797797647/essence/products/uwwz7klbsnqrjjif788o.jpg', 'v1797797632/essence/products/whrc1e5cvyojevrrsfun.jpg'],
-  collections: ['v1797797633/essence/products/hsae9rhrjynngi1spmqp.jpg', 'v1797797646/essence/products/bnebodgkdafvpo5jagyy.jpg', 'v1797797623/essence/products/aseserlx3nbqcyvp6gah.jpg', 'v1797797636/essence/products/mprrxkkxawycimozgjxv.jpg'],
+  // One photo from each collection: jewellery, hair accessories, gift packages, customised items.
+  about: ['v1797797636/essence/products/mprrxkkxawycimozgjxv.jpg', 'v1797800230/essence/products/rycim97enfxgpiirszd3.jpg', 'v1797800237/essence/products/ijv6wg08ezxd3bp7cyub.jpg', 'v1797800238/essence/products/hy5kobzgulkcv5sdb00j.jpg'],
+  contact: ['v1797797644/essence/products/tfoomnfbeumai5avegdl.jpg', 'v1797800233/essence/products/gqzmbohkbaucggiiopna.jpg', 'v1797800234/essence/products/lxg7ucrv01rw46zz1puc.jpg', 'v1797800239/essence/products/rmtv9m3w3f01slftabnt.jpg'],
+  collections: ['v1797797630/essence/products/wc8o86ter8pdigkncmhf.jpg', 'v1797800231/essence/products/vaaui43gqhlpc897csjf.jpg', 'v1797800234/essence/products/lxg7ucrv01rw46zz1puc.jpg', 'v1797800236/essence/products/wzmzl6vvat4nzyet4amu.jpg'],
 }
 
 // A small tilted photo "print" with a white border, used to decorate page headers.
