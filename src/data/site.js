@@ -50,19 +50,19 @@ export const CATEGORIES = [
     slug: 'hair-accessories',
     name: 'Hair Accessories',
     blurb: 'Clips, scrunchies and finishing touches',
-    image: '',
+    image: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797800230/essence/products/rycim97enfxgpiirszd3.jpg',
   },
   {
     slug: 'gift-packages',
     name: 'Gift Packages',
     blurb: 'Thoughtfully curated, beautifully wrapped',
-    image: '',
+    image: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797800237/essence/products/ijv6wg08ezxd3bp7cyub.jpg',
   },
   {
     slug: 'customised-items',
     name: 'Customised Items',
     blurb: 'Made personal, made just for them',
-    image: '',
+    image: 'https://res.cloudinary.com/ssoufwjz/image/upload/v1797800238/essence/products/hy5kobzgulkcv5sdb00j.jpg',
   },
 ]
 
