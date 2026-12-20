@@ -2,7 +2,7 @@
 // SAMPLE CATALOGUE — placeholder products only.
 // These are NOT real stock. They are shown only while the Firestore
 // `products` collection is empty or unreachable. Add real products in the
-// admin dashboard (/admin) and these disappear automatically.
+// admin dashboard and these disappear automatically.
 //
 // Product fields:
 //   id, name, price (number, GH₵), category (must match a CATEGORIES name),

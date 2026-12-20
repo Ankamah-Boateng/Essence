@@ -1,6 +1,11 @@
 # Admin setup — Essence by Achiaa
 
-The store admin lives at **`/admin`** (for example `https://your-site.com/admin`).
+The store admin lives at a **private address** that is not written anywhere in this repository (`/admin` itself shows "Page not found"). It comes from the setting `VITE_ADMIN_PATH`:
+
+- **On your computer:** in the file `.env.local` (never committed), e.g. `VITE_ADMIN_PATH=/your-secret-path`.
+- **On Netlify:** Site configuration → Environment variables → add `VITE_ADMIN_PATH` with the same value, then redeploy. The build refuses to run without it.
+
+The admin sign-in is then at `https://your-site/your-secret-path` and the dashboard at `.../dashboard`. To change the address, change the setting in both places and redeploy. Hiding the address keeps casual visitors and bots away; the real protection is the admin login and the database rules.
 After signing in, the dashboard has four sections:
 
 | Section | What it does |
@@ -22,7 +27,7 @@ When a customer checks out, the order is saved to the dashboard **and** sent to 
 1. [Firebase console](https://console.firebase.google.com/project/essence-7a0a6/authentication/users) → **Authentication → Users → Add user**. Enter the email and any temporary password.
 2. Copy the new user's **User UID**.
 3. **Firestore Database → `admins` collection → Add document**. Paste the UID as the **Document ID** and add a field `email` (string). Save.
-4. The new admin opens `/admin`, types their email, and clicks **"Forgot password? / First time signing in?"** to set their own password.
+4. The new admin opens the private admin address, types their email, and clicks **"Forgot password? / First time signing in?"** to set their own password.
 
 To remove an admin, delete their document from `admins`.
 

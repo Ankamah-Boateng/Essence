@@ -12,6 +12,7 @@ import Checkout from './pages/Checkout.jsx'
 import { About, Contact, Collections, NotFound } from './pages/InfoPages.jsx'
 import { ACCOUNTS_ENABLED } from './data/site'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import { ADMIN_PATH, ADMIN_DASHBOARD_PATH } from './lib/adminPath'
 
 // Admin & account pages load on demand so shoppers don't download them.
 const AdminLogin = lazy(() => import('./pages/AdminLogin.jsx'))
@@ -55,9 +56,9 @@ export default function App() {
         </Route>
 
         {/* Accounts & admin */}
-        <Route path="/admin" element={<AdminLogin />} />
+        <Route path={ADMIN_PATH} element={<AdminLogin />} />
         <Route
-          path="/admin/dashboard"
+          path={ADMIN_DASHBOARD_PATH}
           element={
             <ProtectedRoute>
               <AdminDashboard />

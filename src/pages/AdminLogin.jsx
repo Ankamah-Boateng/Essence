@@ -3,9 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth'
 import { auth } from '../firebase/config'
 import { ShoppingBag, Lock, Mail, Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react'
+import { ADMIN_DASHBOARD_PATH } from '../lib/adminPath'
+import { useNoIndex } from '../hooks/useNoIndex'
 import toast from 'react-hot-toast'
 
 export default function AdminLogin() {
+  useNoIndex()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -43,7 +46,7 @@ export default function AdminLogin() {
     try {
       await signInWithEmailAndPassword(auth, email, password)
       toast.success('Welcome back! ✨')
-      navigate('/admin/dashboard')
+      navigate(ADMIN_DASHBOARD_PATH)
     } catch (err) {
       const msg =
         ['auth/user-not-found', 'auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-email'].includes(err.code)

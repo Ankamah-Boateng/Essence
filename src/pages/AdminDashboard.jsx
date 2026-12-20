@@ -18,6 +18,8 @@ import { cloudinaryReady } from '../lib/cloudinary'
 import OrdersTab from './admin/OrdersTab'
 import { usePageTitle } from '../hooks/usePageTitle'
 import toast from 'react-hot-toast'
+import { ADMIN_PATH } from '../lib/adminPath'
+import { useNoIndex } from '../hooks/useNoIndex'
 import {
   ShoppingBag,
   LogOut,
@@ -42,6 +44,7 @@ const TABS = [
 ]
 
 export default function AdminDashboard() {
+  useNoIndex()
   const [activeTab, setActiveTab] = useState('orders')
   usePageTitle('Admin')
   const navigate = useNavigate()
@@ -50,7 +53,7 @@ export default function AdminDashboard() {
     try {
       await signOut(auth)
       toast.success('Signed out successfully')
-      navigate('/admin')
+      navigate(ADMIN_PATH)
     } catch {
       toast.error('Failed to sign out')
     }

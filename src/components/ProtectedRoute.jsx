@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
 import { onAuthStateChanged, signOut } from 'firebase/auth'
 import { auth } from '../firebase/config'
+import { ADMIN_PATH } from '../lib/adminPath'
 import { isAdmin } from '../firebase/firestore'
 
 // Only signed-in users listed in the Firestore `admins` collection may enter.
@@ -34,7 +35,7 @@ export default function ProtectedRoute({ children }) {
     )
   }
 
-  if (!state.user) return <Navigate to="/admin" replace />
+  if (!state.user) return <Navigate to={ADMIN_PATH} replace />
 
   if (!state.admin) {
     return (
