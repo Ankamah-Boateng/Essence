@@ -1,8 +1,10 @@
 import { Heart } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { ACCOUNTS_ENABLED } from '../data/site'
 
 export default function WishlistButton({ product, className = '', withLabel = false }) {
   const { isWishlisted, toggleWishlist } = useAuth()
+  if (!ACCOUNTS_ENABLED) return null
   const on = isWishlisted(product.id)
   function handle(e) {
     e.preventDefault()

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, ShoppingBag, Search, User } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
-import { CATEGORIES, SITE } from '../data/site'
+import { CATEGORIES, SITE, ACCOUNTS_ENABLED } from '../data/site'
 import { whatsappLink } from '../lib/format'
 
 const NAV_LINKS = [
@@ -117,7 +117,7 @@ export default function Navbar() {
               >
                 <Search size={19} strokeWidth={1.4} />
               </button>
-              <Link
+              {ACCOUNTS_ENABLED && <Link
                 to={user ? '/account' : '/login'}
                 className="p-2 text-[var(--color-charcoal)] hover:text-[var(--color-rose-dark)] relative"
                 aria-label={user ? 'My account' : 'Sign in'}
@@ -125,7 +125,7 @@ export default function Navbar() {
               >
                 <User size={20} strokeWidth={1.4} />
                 {user && <span className="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[var(--color-rose)]" aria-hidden="true" />}
-              </Link>
+              </Link>}
               <Link to="/cart" className="relative p-2 text-[var(--color-charcoal)] hover:text-[var(--color-rose-dark)]" aria-label={`Shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`}>
                 <ShoppingBag size={20} strokeWidth={1.4} />
                 {count > 0 && (
@@ -185,11 +185,11 @@ export default function Navbar() {
               </NavLink>
             ))}
           </nav>
-          <div className="px-6 mb-6">
+          {ACCOUNTS_ENABLED && <div className="px-6 mb-6">
             <Link to={user ? '/account' : '/login'} className="flex items-center gap-2 text-sm">
               <User size={16} strokeWidth={1.4} /> {user ? 'My account' : 'Sign in or create an account'}
             </Link>
-          </div>
+          </div>}
           <div className="px-6">
             <p className="eyebrow mb-3">Shop by category</p>
             <div className="flex flex-col gap-2">

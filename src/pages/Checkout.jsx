@@ -4,7 +4,7 @@ import { CheckCircle2, Lock } from 'lucide-react'
 import { OrderSummary } from './Cart'
 import { useCartLines } from '../hooks/useCartLines'
 import { usePageTitle } from '../hooks/usePageTitle'
-import { DELIVERY_OPTIONS, PAYMENT_METHODS, SITE } from '../data/site'
+import { DELIVERY_OPTIONS, PAYMENT_METHODS, SITE, ACCOUNTS_ENABLED } from '../data/site'
 import { makeOrderRef, submitOrder } from '../lib/orders'
 import { WhatsAppIcon } from '../components/SocialIcons'
 import { useAuth } from '../context/AuthContext'
@@ -139,7 +139,9 @@ export default function Checkout() {
     <div className="container-x py-12 sm:py-16">
       <h1 className="text-[2.4rem] sm:text-[3rem] mb-4">Checkout</h1>
       <p className="mb-10 text-sm text-[var(--color-gray)]">
-        {user
+        {!ACCOUNTS_ENABLED
+          ? <>Fill in your details and we’ll prepare your order in WhatsApp for you to send.</>
+          : user
           ? <>Signed in as {user.email}. This order will appear in <Link to="/account" className="link-underline">My orders</Link>.</>
           : <>Checking out as a guest. <Link to="/login?next=/checkout" className="link-underline text-[var(--color-charcoal)]">Sign in</Link> to track your order and fill in your details automatically.</>}
       </p>

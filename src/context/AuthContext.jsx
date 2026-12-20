@@ -3,6 +3,7 @@ import { onAuthStateChanged, signOut as fbSignOut } from 'firebase/auth'
 import toast from 'react-hot-toast'
 import { auth } from '../firebase/config'
 import { watchUserProfile, saveUserProfile, setWishlisted } from '../firebase/firestore'
+import { ACCOUNTS_ENABLED } from '../data/site'
 
 // Guests can heart products too; their wishlist lives in this browser and is
 // moved into their account when they sign in.
@@ -24,7 +25,10 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null) // users/{uid} data, {} if none yet
   const [localWish, setLocalWish] = useState(readLocalWish)
 
-  useEffect(() => onAuthStateChanged(auth, (u) => setUser(u || null)), [])
+  useEffect(() => {
+    if (!ACCOUNTS_ENABLED) { setUser(null); return undefined }
+    return onAuthStateChanged(auth, (u) => setUser(u || null))
+  }, [])
 
   useEffect(() => {
     if (!user) { setProfile(null); return undefined }

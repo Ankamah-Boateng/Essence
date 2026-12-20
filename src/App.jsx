@@ -10,6 +10,7 @@ import ProductDetail from './pages/ProductDetail.jsx'
 import Cart from './pages/Cart.jsx'
 import Checkout from './pages/Checkout.jsx'
 import { About, Contact, Collections, NotFound } from './pages/InfoPages.jsx'
+import { ACCOUNTS_ENABLED } from './data/site'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 // Admin & account pages load on demand so shoppers don't download them.
@@ -47,9 +48,9 @@ export default function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/login" element={<UserLogin />} />
-          <Route path="/register" element={<UserLogin mode="register" />} />
-          <Route path="/account" element={<Account />} />
+          {ACCOUNTS_ENABLED && <Route path="/login" element={<UserLogin />} />}
+          {ACCOUNTS_ENABLED && <Route path="/register" element={<UserLogin mode="register" />} />}
+          {ACCOUNTS_ENABLED && <Route path="/account" element={<Account />} />}
           <Route path="*" element={<NotFound />} />
         </Route>
 

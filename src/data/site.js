@@ -2,6 +2,11 @@
 // SITE SETTINGS — edit this file to update store details.
 // =========================================================
 
+// Customer accounts (sign-in, My orders, wishlist, saved details, synced bag).
+// Off for now: customers order through WhatsApp only and no customer profiles
+// are stored. Set to true to switch accounts back on.
+export const ACCOUNTS_ENABLED = false
+
 export const SITE = {
   name: 'Essence by Achiaa',
   tagline: 'Bringing out the wonderful and beautiful you.',
