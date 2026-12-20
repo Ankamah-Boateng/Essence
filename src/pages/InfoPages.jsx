@@ -4,6 +4,7 @@ import FeaturedCategories from '../components/home/FeaturedCategories'
 import { PromoBanner } from '../components/home/Editorial'
 import { FloralSprig, Divider } from '../components/Decor'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { optimisedImage } from '../lib/cloudinary'
 import { SITE } from '../data/site'
 import { whatsappLink } from '../lib/format'
 import { WhatsAppIcon, TikTokIcon, SnapchatIcon, InstagramIcon } from '../components/SocialIcons'
@@ -30,7 +31,7 @@ export function About() {
       <section className="container-x py-20 sm:py-28 grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
         <div className="relative aspect-[4/5] bg-[linear-gradient(165deg,#F2E1E4_0%,#E7CDD2_100%)] grid place-items-center">
           {SITE.aboutImage ? (
-            <img src={SITE.aboutImage} alt="Achiaa, founder of Essence" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={optimisedImage(SITE.aboutImage, 900)} alt="Achiaa, founder of Essence by Achiaa" className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto max-w-full object-contain object-bottom" />
           ) : (
             <div className="text-center">
               <FloralSprig className="w-16 mx-auto text-[var(--color-rose-dark)] opacity-70" />
