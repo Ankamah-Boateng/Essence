@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SITE } from '../data/site'
 import { FloralSprig } from './Decor'
+import { optimisedImage } from '../lib/cloudinary'
 
 export default function HeroSection() {
   return (
@@ -28,7 +29,7 @@ export default function HeroSection() {
             <div className="hidden sm:block absolute inset-0 -translate-x-5 translate-y-5 border border-[var(--color-rose)] pointer-events-none" aria-hidden="true" />
             <div className="absolute inset-0 bg-[var(--color-blush-deep)]">
             {SITE.heroImage ? (
-              <img src={SITE.heroImage} alt="Essence by Achiaa collection" className="w-full h-full object-cover" />
+              <img src={optimisedImage(SITE.heroImage, 1200)} alt="Gold crystal leaf necklace, bracelet, bangle and earrings from Essence by Achiaa" className="w-full h-full object-cover" fetchpriority="high" />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-10 bg-[linear-gradient(165deg,#F2E1E4_0%,#E7CDD2_100%)]">
                 <FloralSprig className="w-20 text-[var(--color-rose-dark)] opacity-70 mb-6" />
