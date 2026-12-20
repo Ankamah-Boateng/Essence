@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { signInWithEmailAndPassword } from 'firebase/auth'
+import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth'
 import { auth } from '../firebase/config'
-import { ShoppingBag, Lock, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react'
+import { ShoppingBag, Lock, Mail, Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 export default function AdminLogin() {
@@ -11,11 +11,33 @@ export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const navigate = useNavigate()
+
+  // Sends a "set / reset your password" email. Also used for the first login.
+  async function handleReset() {
+    setError('')
+    setNotice('')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Enter your email address above first.')
+      return
+    }
+    try {
+      await sendPasswordResetEmail(auth, email.trim())
+    } catch (err) {
+      if (err.code === 'auth/too-many-requests') {
+        setError('Too many attempts. Please try again later.')
+        return
+      }
+      // Other errors (e.g. unknown email) are not revealed.
+    }
+    setNotice(`If ${email.trim()} has an admin account, we've emailed a link to set a new password. Check your inbox and spam folder.`)
+  }
 
   async function handleLogin(e) {
     e.preventDefault()
     setError('')
+    setNotice('')
     setLoading(true)
 
     try {
@@ -24,7 +46,7 @@ export default function AdminLogin() {
       navigate('/admin/dashboard')
     } catch (err) {
       const msg =
-        err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password'
+        ['auth/user-not-found', 'auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-email'].includes(err.code)
           ? 'Invalid email or password.'
           : err.code === 'auth/too-many-requests'
           ? 'Too many attempts. Please try again later.'
@@ -96,6 +118,13 @@ export default function AdminLogin() {
           </div>
         )}
 
+        {notice && (
+          <div className="flex items-start gap-2 p-3 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#E6F3EA', color: '#3D7A52' }} role="status">
+            <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+            {notice}
+          </div>
+        )}
+
         {/* Form */}
         <form onSubmit={handleLogin} className="flex flex-col gap-5">
           <div>
@@ -140,10 +169,19 @@ export default function AdminLogin() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-gray-light)' }}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="mt-2 text-xs underline underline-offset-4 bg-transparent border-0 cursor-pointer p-0"
+              style={{ color: 'var(--color-gray)' }}
+            >
+              Forgot password? / First time signing in?
+            </button>
           </div>
 
           <button

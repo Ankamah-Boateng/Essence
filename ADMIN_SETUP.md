@@ -28,8 +28,9 @@ You need to do these steps once, in the [Firebase console](https://console.fireb
 
 ### 3. Turn on email/password sign-in and create the admin account
 1. **Build → Authentication → Sign-in method → Email/Password → Enable**.
-2. **Authentication → Users → Add user**. Enter Achiaa's email and a strong password.
+2. **Authentication → Users → Add user**. Enter Achiaa's email (`essencebyachiaa@gmail.com`) and any temporary password.
 3. Copy the new user's **User UID** (a long code shown in the users list).
+4. Achiaa then opens `/admin`, types her email, and clicks **"Forgot password? / First time signing in?"**. She gets an email to set her own password, so nobody else ever needs to know it.
 
 ### 4. Make that account an admin
 1. Go to **Firestore Database → Start collection**.
