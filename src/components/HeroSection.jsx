@@ -25,8 +25,6 @@ export default function HeroSection() {
         {/* Editorial image */}
         <div className="w-full lg:w-auto lg:shrink-0 order-1 lg:order-2 relative">
           <div className="relative mx-auto w-full max-w-[440px] aspect-[3/4] lg:w-auto lg:max-w-none lg:h-[min(calc(100svh-11rem),700px)]">
-            {/* Thin pink line running across the whole hero, behind the photo */}
-            <div className="absolute bottom-6 -left-[100vw] -right-[100vw] h-px bg-[var(--color-rose)] pointer-events-none" aria-hidden="true" />
             {/* Thin offset frame */}
             <div className="hidden sm:block absolute inset-0 -translate-x-5 translate-y-5 border border-[var(--color-rose)] pointer-events-none" aria-hidden="true" />
             <div className="absolute inset-0 bg-[var(--color-blush-deep)]">
